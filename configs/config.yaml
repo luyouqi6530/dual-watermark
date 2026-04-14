@@ -1,0 +1,15 @@
+# 模型配置
+model:
+  image:
+    generator_card: "cards/uvit-h_distseal.yaml"
+    decoder_card: "cards/dc-ae-f64c128_base.yaml"
+    detector_card: "cards/detector_dc-ae.yaml"
+  text:
+    model_path: "path/to/model"
+    model_name: "llava"
+
+# 数据集配置
+dataset:
+  json_path: "dataset/amber/query_generative.json"
+  image_dir: "dataset/amber/image"
+  range_num: 10
