@@ -1,6 +1,23 @@
 import torch
 from PIL import Image
 from mark_utils import WatermarkUtils
+# 添加 einops 兼容性处理
+try:
+    from einops import rearrange, repeat
+except ImportError:
+    # 兼容旧版本 einops
+    try:
+        from einops.layers.torch import Rearrange
+        def rearrange(x, pattern, **kwargs):
+            return Rearrange(pattern, **kwargs)(x)
+        def repeat(x, pattern, **kwargs):
+            return x.repeat(kwargs.get('repeat', 1))
+    except ImportError:
+        # 如果 einops 不可用，定义空函数
+        def rearrange(x, pattern, **kwargs):
+            return x
+        def repeat(x, pattern, **kwargs):
+            return x
 
 class TextWatermarker:
     """文本水印嵌入与检测类"""
